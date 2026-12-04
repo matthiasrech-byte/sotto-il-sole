@@ -5,7 +5,8 @@ The Astro website and Shopify checkout are two separate systems.
 ## Astro storefront
 - The public GA4 ID is configured in the Astro layout: `G-V28JFQXH9Q`.
 - To override the GA4 ID without another code edit, set `PUBLIC_GA4_MEASUREMENT_ID=G-...` in Netlify.
-- Optionally set `PUBLIC_GOOGLE_ADS_ID=AW-...` for the Google Ads tag.
+- The public Google Ads tag ID for **ALLE VÖGEL FLIEGEN HOCH** is configured in Astro: `AW-17860949390`.
+- To override that ID, set `PUBLIC_GOOGLE_ADS_ID=AW-...` in Netlify. Ensure the value is correct; an existing Netlify variable overrides the code default.
 - Changes to the Astro layout or Netlify environment variables require a redeploy.
 - No Google Tag Manager (GTM-) container is installed through this integration. Do not add an overlapping `gtm.js` snippet.
 - Cookiebot is the CMP. The Google Consent Mode v2 **default is denied**
@@ -39,4 +40,22 @@ The Astro website and Shopify checkout are two separate systems.
 6. Validate using Google Tag Assistant, GA4 DebugView, and Google Ads conversion diagnostics.
 7. Draft disclosures for Google Analytics are included in BOTH German and Italian privacy notices;
    review the wording with your legal/privacy adviser before activation.
-   If Google Ads tracking is activated later, update both disclosures accordingly.
+   Consent-gated Google Ads marketing disclosures are now included in both notices.
+   Review both notices for legal completeness before or during activation.
+
+## Google Ads tag verification (Dec 2026)
+- Marketing consent is required on the Astro website before Google Ads tag
+  `AW-17860949390` is configured. With consent denied, the Ads tag will not
+  be discoverable by a scanner that does not accept marketing cookies.
+- The existing `/sotto-google-bridge.js` loads **one** gtag.js script for GA4
+  and Ads where permitted, and calls `gtag('config', adsId)` once. Do not copy
+  the external AW snippet into the layout or install it again via GTM.
+- Check the published `data-ads-id` attribute in the footer script; if it is
+  blank or differs, inspect Netlify `PUBLIC_GOOGLE_ADS_ID` and redeploy.
+- In a clean browser, accept Statistics + Marketing, then use Google Tag
+  Assistant (`https://tagassistant.google.com/`) to look for both
+  `G-V28JFQXH9Q` and `AW-17860949390`.
+- Checkout purchase tracking remains managed by Shopify's Google & YouTube
+  integration. No separate AW purchase event was added on the Astro site.
+- An Ads campaign not serving is not *necessarily* caused solely by a tag
+  warning; check ad policy, budgets/bids, and campaign eligibility separately.
