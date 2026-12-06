@@ -59,3 +59,21 @@ The Astro website and Shopify checkout are two separate systems.
   integration. No separate AW purchase event was added on the Astro site.
 - An Ads campaign not serving is not *necessarily* caused solely by a tag
   warning; check ad policy, budgets/bids, and campaign eligibility separately.
+
+## Basic Consent Mode: early tag initialization (Dec 2026)
+- The Google bridge is now initialized in the HTML `<head>`, immediately
+  after the Consent Mode v2 default-denied command and Cookiebot script.
+  This improves the likelihood of timely detection on the campaign landing
+  page. It does NOT turn on the advanced consent mode.
+- The bridge still loads `gtag.js` only with the corresponding Cookiebot
+  consent (statistics for GA4; marketing for Ads), so no Google measurement
+  request is made before opt-in. The layout must contain this bridge exactly
+  once; do not insert Elias' separate `gtag.js` snippet or GTM container.
+- Check the published document's `<head>` and verify the tag is absent with
+  marketing/statistics refused; test accepted categories with Tag Assistant.
+- A Google Ads 'untagged landing page' warning can be stale or caused by
+  consent-restricted crawling. An early Basic Mode tag does not guarantee
+  Google's crawler will detect it without consent.
+- **Advanced Consent Mode was assessed but not enabled**: Google's Advanced
+  setup transfers cookieless pings even with consent denied. Any switch
+  requires a legal/privacy review and updated disclosures before activation.
