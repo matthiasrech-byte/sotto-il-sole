@@ -30,6 +30,8 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, 'https://sottoilso
       window.gtag('set', 'url_passthrough', false);
     </script>
     <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="7e6efd25-5ca3-4771-94f8-461a1d74e0a6" data-blockingmode="auto" type="text/javascript"></script>
+    <!-- Initialize consent-gated Google tags early for more reliable landing-page tagging. -->
+    <script is:inline data-cookieconsent="ignore" src="/sotto-google-bridge.js" data-ga4-id={ga4Id} data-ads-id={adsId}></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -47,6 +49,5 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, 'https://sottoilso
   <body>
     <slot />
     <script is:inline src="/sotto-meta-bridge.js"></script>
-    <script is:inline data-cookieconsent="ignore" src="/sotto-google-bridge.js" data-ga4-id={ga4Id} data-ads-id={adsId}></script>
   </body>
 </html>
