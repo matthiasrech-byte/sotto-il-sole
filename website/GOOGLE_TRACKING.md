@@ -77,3 +77,8 @@ The Astro website and Shopify checkout are two separate systems.
 - **Advanced Consent Mode was assessed but not enabled**: Google's Advanced
   setup transfers cookieless pings even with consent denied. Any switch
   requires a legal/privacy review and updated disclosures before activation.
+
+## Sanity content redeploy (2026-12-09)
+A new production build was requested after publishing text updates in Sanity.
+This documentation-only change intentionally triggers Netlify's Git-linked
+build; it does not change application code or tracking configuration.
